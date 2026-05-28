@@ -50,4 +50,26 @@ class GeofenceViewModel:ObservableObject{
             .store(in: &cancellables)
     }
     
+    func requestPermissions(){
+        service.requestPermissions()
+        
+    }
+    
+    func startGeo(){
+        let center: CLLocationCoordinate2D = CLLocationCoordinate2D(latitude: 32.7083333, longitude: -117.155722)
+        
+        let radius: CLLocationDistance = 2000
+        
+        
+        service.startGeofence(center: center, radius: radius, id: "SDGKU")
+    }
+    
+    func stopGeo(){
+        service.stopGeofence(id: "SDGKU")
+    }
+    
+    func clearLogs(){
+        events.removeAll()
+    }
+    
 }
